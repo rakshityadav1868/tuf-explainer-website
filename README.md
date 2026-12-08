@@ -90,55 +90,38 @@ To add a page, make a new file in `src/pages/` and add it to the list in
 
 ## Deploy
 
-The site is static, so it can be hosted almost anywhere. It is currently hosted on
-Cloudflare Pages.
+The site is published with GitHub Pages, at
+<https://theupdateframework.github.io/tuf-explainer-website/>.
 
-### Option 1: Cloudflare Pages (current setup)
+### How it works
 
-**One time setup**
+Every time something is merged into `main`, GitHub builds the site and publishes it on its
+own. The steps for this are in `.github/workflows/deploy.yml`. There is nothing to run by
+hand.
 
-1. Make a free [Cloudflare](https://dash.cloudflare.com/sign-up) account, or use the
-   project's account.
-2. Log in from your computer:
+You can see each run, and whether it worked, in the **Actions** tab of this repository. To
+publish again without merging anything, open the **Deploy to GitHub Pages** workflow there
+and press **Run workflow**.
 
-   ```bash
-   npx wrangler login
-   ```
+### One time setup
 
-3. Create a Pages project. Pick any name, here it is `tuf-explainer`:
+A repository admin has to turn this on once:
 
-   ```bash
-   npx wrangler pages project create tuf-explainer --production-branch=main
-   ```
+1. Open the repository's **Settings**, then **Pages**.
+2. Under **Source**, choose **GitHub Actions**.
 
-**Every time you want to publish changes**
+### Using a custom domain
 
-```bash
-npm run build
-npx wrangler pages deploy dist --project-name=tuf-explainer
-```
+1. Point the domain to GitHub Pages. GitHub's guide shows the DNS records to add:
+   <https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site>.
+2. In **Settings**, then **Pages**, type the domain under **Custom domain** and save.
+3. Once it works, tick **Enforce HTTPS**.
 
-It prints the address of the new version. The project's main address, for example
-`tuf-explainer.pages.dev`, updates right away.
+### Hosting it somewhere else
 
-**Using your own domain**
-
-In the Cloudflare dashboard, open the Pages project, go to **Custom domains**, and add the
-domain. Cloudflare shows the DNS record to add.
-
-**Publishing on every push (optional)**
-
-Instead of running the deploy command by hand, Cloudflare can publish the site on every
-push to `main`. A project made with the commands above cannot be switched to this later, so
-make it from the dashboard instead: go to **Workers & Pages**, choose **Create**, then
-**Pages**, then **Connect to Git**, and pick this repository. Use `npm run build` as the
-build command and `dist` as the output folder.
-
-### Option 2: Any static host (GitHub Pages, Netlify, and others)
-
-Run `npm run build` and upload the `dist/` folder. All links inside the site are relative,
-so it works from the root of a domain or from a sub folder, such as a GitHub Pages project
-site.
+The site is static, so any host works. Run `npm run build` and upload the `dist/` folder.
+All links inside the site are relative, so it works from the root of a domain or from a
+sub folder.
 
 ## License
 
