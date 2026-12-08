@@ -1,0 +1,883 @@
+/* ---------------------------------------------------------------
+   The book: paper stack, page-turn, the open spread (words on the
+   left, picture on the right), and the controls.
+   --------------------------------------------------------------- */
+
+.app {
+  width: 100%;
+  max-width: var(--page-w);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* --- The spread: arrows either side of the book --------------- */
+
+.spread {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 20px);
+}
+
+/* Page-turn arrows, level with the middle of the book, where your
+   thumbs would be if you were holding it. */
+.pageturn {
+  flex: none;
+  width: clamp(42px, 4vw, 50px);
+  height: clamp(42px, 4vw, 50px);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--page);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--lift-sm);
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+.pageturn svg {
+  width: 44%;
+  height: 44%;
+}
+
+.pageturn:hover:not(:disabled) {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.pageturn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.pageturn:disabled {
+  opacity: 0.25;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* --- Paper stack --------------------------------------------- */
+
+.book {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Two sheets peeking out behind the live page, so it reads as a
+   stack of paper rather than a card floating in space. */
+.book::before,
+.book::after {
+  content: '';
+  position: absolute;
+  inset: 10px -7px -9px 7px;
+  background: var(--page);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  z-index: 0;
+}
+
+.book::after {
+  inset: 5px -3px -4px 3px;
+}
+
+.book__page {
+  position: relative;
+  z-index: 1;
+  background: var(--page);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-lg);
+  padding: clamp(20px, 3vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2vw, 24px);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* The page is focused programmatically after a turn so screen
+   readers land in the right place; it is a container, not a control,
+   so it does not need a focus ring of its own. */
+.book__page:focus,
+.book__page:focus-visible {
+  outline: none;
+}
+
+/* --- Page turn ----------------------------------------------- */
+
+@keyframes turn-out-next {
+  from { transform: rotateY(0deg); opacity: 1; }
+  to   { transform: rotateY(-84deg); opacity: 0; }
+}
+
+@keyframes turn-in-next {
+  from { transform: rotateY(84deg); opacity: 0; }
+  to   { transform: rotateY(0deg); opacity: 1; }
+}
+
+@keyframes turn-out-prev {
+  from { transform: rotateY(0deg); opacity: 1; }
+  to   { transform: rotateY(84deg); opacity: 0; }
+}
+
+@keyframes turn-in-prev {
+  from { transform: rotateY(-84deg); opacity: 0; }
+  to   { transform: rotateY(0deg); opacity: 1; }
+}
+
+.book {
+  perspective: 2000px;
+  perspective-origin: 50% 42%;
+}
+
+.book__page.is-flipping-out-next {
+  transform-origin: left center;
+  animation: turn-out-next 280ms cubic-bezier(0.5, 0, 0.9, 0.4) forwards;
+}
+
+.book__page.is-flipping-in-next {
+  transform-origin: left center;
+  animation: turn-in-next 360ms cubic-bezier(0.1, 0.6, 0.4, 1) backwards;
+}
+
+.book__page.is-flipping-out-prev {
+  transform-origin: right center;
+  animation: turn-out-prev 280ms cubic-bezier(0.5, 0, 0.9, 0.4) forwards;
+}
+
+.book__page.is-flipping-in-prev {
+  transform-origin: right center;
+  animation: turn-in-prev 360ms cubic-bezier(0.1, 0.6, 0.4, 1) backwards;
+}
+
+/* --- Page header --------------------------------------------- */
+
+.page__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+}
+
+.page__number {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 14px;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.page-indicator-badge {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 9px 20px;
+  background: var(--page);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-indicator-badge[hidden] {
+  display: none !important;
+}
+
+.page__title {
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+/* --- The two halves: words | picture -------------------------- */
+
+.page__body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: start;
+}
+
+.page__media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page__media[hidden] {
+  display: none;
+}
+
+.page__body--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The gutter between the halves. */
+.page__media::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: calc(clamp(18px, 3vw, 36px) / -2);
+  width: 1px;
+  background: var(--rule);
+}
+
+/* --- Story text ---------------------------------------------- */
+
+.page__story {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+}
+
+.page__story p {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.page__story p:first-child::first-letter {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3.1em;
+  float: left;
+  line-height: 0.82;
+  padding: 0.06em 0.1em 0 0;
+}
+
+/* Marked like someone went over it with a pencil. */
+.page__story em {
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
+.page__story strong {
+  font-weight: 700;
+}
+
+/* --- Takeaway, printed right under the story ------------------ */
+
+.page__takeaway {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--ink);
+  color: var(--page);
+  border-radius: var(--r-md);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.page__takeaway-label {
+  display: inline-block;
+  color: var(--mark);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  margin-right: 8px;
+}
+
+/* --- "In real life" ------------------------------------------ */
+
+.realworld {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+
+.realworld__text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.realworld__text b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.realworld__text strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* The real vocabulary, set like a footnote rather than as badges. */
+.terms {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+.terms__item b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* --- The picture --------------------------------------------- */
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #dfeef7;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-sm);
+}
+
+.stage__canvas,
+.stage__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.stage__video[hidden] {
+  display: none;
+}
+
+.stage__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(255, 253, 247, 0.6);
+  transition: background 160ms ease;
+  font-family: var(--font-display);
+}
+
+.stage__overlay[hidden] {
+  display: none;
+}
+
+.stage__overlay:hover {
+  background: rgba(255, 253, 247, 0.42);
+}
+
+.stage__overlay-disc {
+  width: clamp(56px, 10vw, 74px);
+  height: clamp(56px, 10vw, 74px);
+  border-radius: 50%;
+  background: var(--yes);
+  border: 1.5px solid var(--ink);
+  color: var(--page);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--lift-sm);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.stage__overlay:hover .stage__overlay-disc {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.stage__overlay-disc svg {
+  width: 40%;
+  height: 40%;
+  margin-left: 8%;
+}
+
+.stage__overlay-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* --- In-stage play/pause (YouTube style) --------------------- */
+
+/* Corner control, shown while the story is playing or paused. */
+.stage__control {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: rgba(255, 253, 247, 0.92);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--lift-sm);
+  transition: transform 110ms ease, box-shadow 110ms ease, background 110ms ease;
+  z-index: 3;
+}
+
+.stage__control[hidden] {
+  display: none;
+}
+
+.stage__control svg {
+  width: 20px;
+  height: 20px;
+}
+
+.stage__control:hover {
+  background: var(--page);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.stage__control:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* Big centre glyph + dim shown only while paused. Clicking it (or
+   anywhere on the picture) resumes from the same point. */
+.stage__veil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(42, 37, 31, 0.28);
+  z-index: 2;
+}
+
+.stage__veil[hidden] {
+  display: none;
+}
+
+.stage__veil-disc {
+  width: clamp(52px, 9vw, 68px);
+  height: clamp(52px, 9vw, 68px);
+  border-radius: 50%;
+  background: rgba(255, 253, 247, 0.95);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--lift-sm);
+}
+
+.stage__veil-disc svg {
+  width: 42%;
+  height: 42%;
+  margin-left: 8%;
+}
+
+/* --- Caption under the picture -------------------------------- */
+
+.caption {
+  margin: 0;
+  min-height: 2.9em;
+  font-size: clamp(0.85rem, 1.1vw, 0.95rem);
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--ink-soft);
+  transition: color 160ms ease;
+}
+
+.stage.is-idle + .caption {
+  color: var(--ink-faint);
+}
+
+.caption.is-changing .caption__text {
+  animation: caption-in 220ms ease-out;
+  display: inline-block;
+}
+
+@keyframes caption-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Buttons -------------------------------------------------- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-md);
+  padding: 10px 22px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--page);
+  color: var(--ink);
+  box-shadow: var(--lift-sm);
+  transition: transform 110ms ease, box-shadow 110ms ease, background 110ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.btn--play {
+  background: var(--yes);
+  color: var(--page);
+  padding: 12px 28px;
+}
+
+.btn--play.is-playing {
+  background: var(--page);
+  color: var(--ink);
+}
+
+.btn__icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+/* --- Below the book ------------------------------------------ */
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav__dots {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.nav__dot:hover {
+  border-color: var(--ink);
+}
+
+.nav__dot[aria-current='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.nav__hint {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.nav__hint kbd {
+  font-family: var(--font-body);
+  font-weight: 600;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  padding: 0 5px;
+  font-size: 0.75rem;
+}
+
+/* --- Sound toggle -------------------------------------------- */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* --- Site nav (Home, Storybook, Compare) ----------------------- */
+
+.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: var(--page);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-md);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 4px;
+  gap: 4px;
+}
+
+.mode-toggle__btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 9px 20px;
+  border: 1.5px solid transparent;
+  border-radius: calc(var(--r-md) - 1px);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 120ms ease;
+}
+
+.mode-toggle__btn:hover:not([aria-current='page']) {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.mode-toggle__btn[aria-current='page'] {
+  background: var(--ink);
+  color: var(--page);
+  border-color: var(--ink);
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+  padding: 2px 2px 3px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.sound-toggle:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.sound-toggle[aria-pressed='false'] {
+  color: var(--ink-faint);
+}
+
+/* --- Responsive ---------------------------------------------- */
+
+@media (max-width: 860px) {
+  .page__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page__media::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .book::before,
+  .book::after {
+    display: none;
+  }
+
+  .book__page {
+    padding: 18px 14px;
+  }
+
+  /* On a phone every pixel of picture counts, so the arrows tuck
+     into the page's own margin instead of stealing width from it. */
+  .spread {
+    gap: 0;
+  }
+
+  /* A phone page is much taller than the screen, so the arrows ride
+     along at eye level instead of sitting at the page's midpoint. */
+  .pageturn {
+    width: 38px;
+    height: 38px;
+    margin-inline: -14px;
+    z-index: 3;
+    position: sticky;
+    top: calc(50vh - 19px);
+    align-self: flex-start;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    justify-content: center;
+  }
+}
+
+/* --- Reduced motion ------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .book__page.is-flipping-out-next,
+  .book__page.is-flipping-out-prev {
+    animation: fade-out 110ms linear forwards;
+  }
+
+  .book__page.is-flipping-in-next,
+  .book__page.is-flipping-in-prev {
+    animation: fade-in 150ms linear backwards;
+  }
+
+  .btn,
+  .pageturn,
+  .nav__dot,
+  .caption {
+    transition: none;
+  }
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* --- Overview page: the plain-text sections under the stage ---- */
+
+.overview__body {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--rule);
+  padding-top: 4px;
+}
+
+.overview__intro {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.overview__intro strong,
+.overview__scenarios strong {
+  font-weight: 700;
+}
+
+.overview__section-title {
+  margin: 10px 0 0;
+  padding-top: 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.overview__body > .overview__section-title:first-child {
+  border-top: 0;
+  padding-top: 8px;
+}
+
+.overview__scenarios {
+  margin: 0;
+  padding: 0 0 0 1.1em;
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* --- Overview page: five examples, each with a button to its page --- */
+
+.overview__scenarios--go {
+  list-style: none;
+  padding: 0;
+  gap: 14px;
+}
+
+.overview__point {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.overview__point-text {
+  padding-top: 2px;
+}
+
+.overview__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 11.5rem;
+  justify-content: space-between;
+  padding: 8px 10px 8px 14px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  color: var(--ink, #3c3229);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.2;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.overview__go svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.overview__go:hover,
+.overview__go:focus-visible {
+  background: var(--ink, #3c3229);
+  color: var(--paper, #fbf6ec);
+  transform: translateX(2px);
+}
+
+@media (max-width: 640px) {
+  .overview__point {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .overview__go {
+    justify-self: start;
+    min-width: 0;
+  }
+}
+
+.overview__invisible { margin: 1.4rem 0 0; font-size: 0.95rem; opacity: 0.8; }

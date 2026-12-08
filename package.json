@@ -1,0 +1,20 @@
+{
+  "name": "tuf-explainer-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A small website that explains The Update Framework (TUF) in plain language.",
+  "license": "CC0-1.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "narration": "node scripts/narration.mjs"
+  },
+  "devDependencies": {
+    "vite": "^7.1.5"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}

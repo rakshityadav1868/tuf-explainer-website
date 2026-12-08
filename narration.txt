@@ -1,0 +1,62 @@
+THE INTRO FILM — NARRATION SCRIPT
+Total runtime 1:34  (94.2s)
+Times are absolute, from the start of the film. Each line must be finished by the time shown.
+"TUF" is pronounced "tuff", never spelled out. "PyPI" is "pie-P-I".
+⚠ marks a line that is tight at an unhurried human pace (~3 words/second): read it briskly.
+
+── repositories   0:00.0 – 0:16.1 ──
+   0:00.0 → 0:04.6   We all download software from community repositories. They're protected by different things.
+   0:04.6 → 0:10.3   But most security systems are designed so that if the repository is hacked, your users are all compromised.   ⚠ ~0.4s over
+   0:10.3 → 0:13.6   So if you get hacked, you're going to have a really bad time.   ⚠ ~1.2s over
+   0:13.6 → 0:14.9   Only one survives.
+   0:14.9 → 0:16.1   (silence)
+
+── everyone   0:16.1 – 0:20.5 ──
+   0:16.1 → 0:20.5   And everyone gets hacked these days. This happens all the time.
+
+── many-more   0:20.5 – 0:37.7 ──
+   0:20.5 → 0:27.5   And protecting against this is harder than you think — there's all kinds of things you have to worry about.
+   0:27.5 → 0:35.5   But fortunately, a bunch of super nerds who care deeply about this problem have been working on it for the last seventeen years.
+   0:35.5 → 0:37.7   That's what TUF is.
+
+── assumption   0:37.7 – 0:47.7 ──
+   0:37.7 → 0:40.8   Every other system assumes you won't be compromised.
+   0:40.8 → 0:47.7   TUF assumes you will be — and makes sure you can securely recover.
+
+── pypi   0:47.7 – 1:13.7 ──
+   0:47.7 → 0:52.7   If PyPI were breached today, an attacker could reach every project it serves.
+   0:52.7 → 0:59.4   Put TUF in front of it — already standardized through two PEPs — and the same break-in stops right where it lands.   ⚠ ~0.1s over
+   0:59.4 → 1:02.6   PyPI is already a leader in securing you.
+   1:02.6 → 1:06.9   They have a skilled security team that put in some cutting-edge protections.
+   1:06.9 → 1:13.7   So when the Shai-Hulud worm came along, PyPI was saved — while other repositories didn't do as well.
+
+── close   1:13.7 – 1:34.2 ──
+   1:13.7 → 1:20.7   TUF is already used in systems all around you — and there are more adopters than these.
+   1:20.7 → 1:25.1   If you distribute packages on PyPI, you won't notice the change.
+   1:25.1 → 1:33.4   And if you want to protect your projects even further, you'll have the option to sign some TUF metadata when you upload. That's the only difference.   ⚠ ~0.5s over
+   1:33.4 → 1:34.2   (silence)
+
+── as recorded in vo.mp3 (1:26.6) ──
+   0:00.0 → 0:04.6   We all download software from community repositories. They're protected by different things.
+   0:04.6 → 0:10.3   But most security systems are designed so that if the repository is hacked, your users are all compromised.
+   0:10.3 → 0:13.6   So if you get hacked, you're going to have a really bad time.
+   0:13.6 → 0:14.9   Only one survives.
+   0:16.1 → 0:19.8   And everyone gets hacked these days. This happens all the time.
+   0:19.8 → 0:25.7   And protecting against this is harder than you think — there's all kinds of things you have to worry about.
+   0:25.7 → 0:33.5   But fortunately, a bunch of super nerds who care deeply about this problem have been working on it for the last seventeen years.
+   0:33.5 → 0:35.2   That's what TUF is.
+   0:35.2 → 0:38.3   Every other system assumes you won't be compromised.
+   0:38.3 → 0:42.9   TUF assumes you will be — and makes sure you can securely recover.
+   0:42.9 → 0:47.5   If PyPI were breached today, an attacker could reach every project it serves.
+   0:47.5 → 0:54.9   Put TUF in front of it — already standardized through two PEPs — and the same break-in stops right where it lands.
+   0:54.9 → 0:58.0   PyPI is already a leader in securing you.
+   0:58.0 → 1:02.5   They have a skilled security team that put in some cutting-edge protections.
+   1:02.5 → 1:08.4   So when the Shai-Hulud worm came along, PyPI was saved — while other repositories didn't do as well.
+   1:08.4 → 1:13.0   TUF is already used in systems all around you — and there are more adopters than these.
+   1:13.0 → 1:17.0   If you distribute packages on PyPI, you won't notice the change.
+   1:17.0 → 1:25.4   And if you want to protect your projects even further, you'll have the option to sign some TUF metadata when you upload. That's the only difference.
+
+── checks ──
+✓ no overlapping caption ranges (20 lines checked pairwise)
+⚠ 4 line(s) tight at ~3 words/second (marked above); fine for the browser voice, brisk for a person
+✓ every caption sits inside its own scene
