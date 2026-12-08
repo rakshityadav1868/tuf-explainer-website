@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-root="./">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="How software updates stay safe even when a server is hacked: a film, a picture book and a comparison, all about The Update Framework (TUF)."
+    />
+    <title>Checked, Not Guessed: how TUF keeps updates safe</title>
+    <script>
+      // Old single-page links (/#page-3, /#compare/<row>/<column>) now live on their own pages.
+      (function () {
+        var parts = location.hash.replace(/^#\/?/, '').split('/');
+        if (parts[0] === 'compare') location.replace('compare/' + (parts.length > 2 ? '#' + parts.slice(1).join('/') : ''));
+        else if (/^(storybook|page-\d+|\d+)$/.test(parts[0])) {
+          var last = parts[parts.length - 1].replace(/^page-/, '');
+          location.replace('storybook/' + (/^\d+$/.test(last) ? '#page-' + last : ''));
+        }
+      })();
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to the page</a>
+
+    <main id="app" class="app"><!-- the landing page is rendered here by src/landing.js --></main>
+
+    <script type="module" src="/src/landing.js"></script>
+  </body>
+</html>

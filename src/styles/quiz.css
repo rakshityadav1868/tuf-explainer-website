@@ -1,0 +1,205 @@
+/* ---------------------------------------------------------------
+   The "from the real thing" block, the glossary and the one-question
+   quiz at the end of the book.
+   --------------------------------------------------------------- */
+
+/* --- Real TUF metadata --------------------------------------- */
+
+.real {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+
+.real__label {
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.real__code {
+  margin: 0;
+  overflow-x: auto;
+  background: #f6efdf;
+  border: 1px solid var(--rule);
+  padding: 12px 14px;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre;
+}
+
+.real__sublabel {
+  margin: 12px 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.real__label + .real__sublabel {
+  margin-top: 0;
+}
+
+.real__code b {
+  font-weight: 700;
+  color: var(--no);
+}
+
+.real__code i {
+  font-style: normal;
+  color: var(--ink-faint);
+}
+
+.real__caption {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.real__caption code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  color: var(--ink);
+}
+
+/* --- Quiz ----------------------------------------------------- */
+
+.quiz {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quiz__question {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: 700;
+}
+
+.quiz__options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.quiz__option {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  min-width: 76px;
+  padding: 10px 20px;
+  background: var(--page);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  box-shadow: var(--lift-sm);
+  transition: transform 110ms ease, box-shadow 110ms ease, background 110ms ease;
+}
+
+.quiz__option:hover:not(:disabled) {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.quiz__option:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.quiz__option.is-correct {
+  background: var(--yes);
+  color: var(--page);
+}
+
+.quiz__option.is-wrong {
+  background: var(--no);
+  color: var(--page);
+  animation: wobble 380ms ease;
+}
+
+.quiz__option:disabled {
+  cursor: default;
+  box-shadow: none;
+  transform: none;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  50%      { transform: translateX(5px); }
+  75%      { transform: translateX(-3px); }
+}
+
+.quiz__feedback {
+  margin: 0;
+  min-height: 1.6em;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.quiz__feedback.is-correct {
+  color: var(--yes);
+  font-weight: 600;
+}
+
+.quiz__feedback.is-wrong {
+  color: var(--no);
+}
+
+/* --- Where to read the real thing ---------------------------- */
+
+.sources {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+.sources__label {
+  margin: 14px 0 6px;
+  font-weight: 700;
+}
+
+.sources__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.sources__list a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 2px;
+}
+
+.sources__list a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .quiz__options {
+    justify-content: space-between;
+  }
+
+  .quiz__option {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz__option.is-wrong {
+    animation: none;
+  }
+}

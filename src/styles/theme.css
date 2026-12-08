@@ -1,0 +1,159 @@
+/* ---------------------------------------------------------------
+   Design tokens + base element styles.
+
+   The look is a printed picture book: flat paper, ink rules, hard
+   shadows like a letterpress offset. No gradients, no glows, no
+   floating pastel cards.
+   --------------------------------------------------------------- */
+
+:root {
+  /* Paper & ink */
+  --paper: #f4ecdc;
+  --page: #fffdf7;
+  --ink: #2a251f;
+  --ink-soft: #6a5f52;
+  --ink-faint: #9a8d7c;
+  --rule: #d8c9ae;
+  --rule-strong: #b9a684;
+
+  /* Used sparingly, and only where they mean something */
+  --yes: #2f7d55;
+  --no: #b0472f;
+  --mark: #e8b93f;
+
+  /* Shape: printed things have small, honest corners */
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-lg: 6px;
+
+  /* Hard offset shadows, never blurred */
+  --lift: 3px 3px 0 var(--rule-strong);
+  --lift-sm: 2px 2px 0 var(--rule-strong);
+
+  /* Type */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Newsreader', Georgia, 'Times New Roman', serif;
+
+  --page-w: 1000px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(17px, 1.1vw + 12px, 20px);
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(20px, 3vw, 44px) clamp(12px, 3vw, 28px) 56px;
+  gap: clamp(18px, 2.4vw, 30px);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  line-height: 1.1;
+  margin: 0;
+}
+
+abbr {
+  text-decoration: none;
+  border-bottom: 1px dotted var(--ink-faint);
+  cursor: help;
+}
+
+/* --- Masthead ------------------------------------------------- */
+
+.masthead {
+  text-align: center;
+  max-width: 100ch;
+}
+
+.masthead__title {
+  font-size: clamp(2.2rem, 5.4vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+.masthead__sub {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.5;
+}
+
+.masthead__sub strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* --- Colophon ------------------------------------------------- */
+
+.colophon {
+  max-width: 56ch;
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+
+.colophon p {
+  margin: 0;
+}
+
+.colophon strong {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+/* --- A11y helpers --------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--page);
+  color: var(--ink);
+  padding: 10px 16px;
+  border: 1px solid var(--ink);
+  border-radius: var(--r-md);
+  z-index: 50;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

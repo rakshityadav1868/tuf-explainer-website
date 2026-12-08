@@ -1,0 +1,194 @@
+/* ---------------------------------------------------------------
+   Skin: the site's look. A deep navy page, rounded pastel panels,
+   DM Sans, blue pill buttons, a flat illustrated cast.
+   Loads last, so it overrides the earlier paper-and-ink styles.
+   --------------------------------------------------------------- */
+
+:root {
+  --navy: #0b1218;
+  --navy-2: #131c25;
+  --pink: #f1c9c4;
+  --coral: #d9503a;
+  --lime: #d4f5b4;
+  --lav: #e9c8fb;
+  --sky: #5aa7e0;
+  --sun: #f0c232;
+  --font-display: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --lift: none;
+  --lift-sm: none;
+  --page-w: 1080px;
+}
+
+body {
+  align-items: stretch;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 400;
+}
+
+.app, .landing { align-self: center; }
+
+/* ── Header: brand + nav on the dark page ───────────────────── */
+
+.masthead { align-self: center; width: 100%; max-width: var(--page-w); text-align: left; }
+.masthead__title { font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+.masthead__sub { display: none; }
+
+.toolbar { align-items: center; }
+.mode-toggle { background: none; border: 0; box-shadow: none; padding: 0; gap: clamp(16px, 3vw, 32px); }
+.mode-toggle__btn {
+  padding: 6px 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1rem;
+  color: #fff;
+  opacity: .75;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+.mode-toggle__btn::after { display: none; }
+.mode-toggle__btn:hover { opacity: 1; background: none; color: #fff; }
+.mode-toggle__btn[aria-current='page'] { opacity: 1; background: none; color: #fff; border-bottom-color: var(--sky); }
+
+.sound-toggle { color: #d3dce4; border-bottom-color: #3a4a58; }
+.sound-toggle:hover { color: #fff; }
+
+.intro-cta__btn {
+  color: #06121c;
+  background: var(--sky);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+  font-weight: 700;
+}
+.intro-cta__btn:hover { background: #79bdf0; }
+.intro-cta__len { color: #06121c; opacity: .65; }
+
+.colophon { color: #8da0b1; border-top-color: #2a3947; }
+.colophon strong { color: #d3dce4; }
+
+:focus-visible { outline-color: var(--sky); }
+
+/* ── Storybook: each page is a pastel panel ─────────────────── */
+
+.book::before, .book::after { display: none; }
+
+.book__page {
+  color: var(--navy);
+  background: var(--pink);
+  border: 0;
+  border-radius: 28px;
+  box-shadow: none;
+}
+#page-1 { background: var(--pink); }
+#page-2 { background: var(--lime); }
+#page-3 { background: var(--lav); }
+#page-4 { background: #f7e3a1; }
+
+.page__head { border-bottom: 2px solid rgba(11, 18, 24, .12); }
+.page__title { font-weight: 700; letter-spacing: -0.025em; }
+.page__number, .page-indicator-badge {
+  color: #fff;
+  background: var(--navy);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  padding: 6px 16px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.page-indicator-badge { color: #fff; }
+
+.plate { margin: 0; padding: 0; border-radius: 20px; background: rgba(255, 255, 255, .4); overflow: hidden; }
+.plate svg { display: block; width: 100%; height: auto; max-height: 300px; margin: 0 auto; }
+
+.page__story p:first-child::first-letter { color: inherit; }
+.page__media::before { background: rgba(11, 18, 24, .12); }
+.stage { border-radius: 16px; border: 0; box-shadow: none; overflow: hidden; }
+.caption { color: rgba(11, 18, 24, .7); }
+.realworld, .real__code { border-radius: 14px; box-shadow: none; }
+.terms { color: rgba(11, 18, 24, .75); }
+
+.pageturn { color: var(--navy); background: #fff; border: 0; box-shadow: none; }
+.pageturn:hover:not(:disabled) { background: var(--sky); }
+
+.btn { color: #fff; background: var(--navy); border: 0; border-radius: 12px; box-shadow: none; font-weight: 700; }
+.btn--play { background: var(--sky); color: #06121c; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+
+.nav__dot { background: #2a3947; border: 0; border-radius: 50%; }
+.nav__dot[aria-current='true'] { background: var(--sky); }
+.nav__hint { color: #8da0b1; }
+.nav__hint kbd { color: #fff; background: #2a3947; border: 0; border-radius: 6px; box-shadow: none; }
+
+/* ── Compare ────────────────────────────────────────────────── */
+
+.comparison .plate { background: var(--lav); border-radius: 24px; }
+.comparison .plate svg { max-height: 190px; }
+
+.comparison { color: #fff; }
+.comparison .comparison__title { font-weight: 700; letter-spacing: -0.03em; font-size: clamp(2rem, 4.6vw, 3.2rem); color: #fff; }
+.comparison .comparison__sub, .comparison .comparison__hint, .comparison .comparison__click-hint { color: #b9c6d2; }
+.comparison .comparison__click-hint { font-weight: 500; }
+
+.comparison .comparison__rank {
+  color: #fff;
+  background: var(--navy-2);
+  border: 0;
+  border-radius: 24px;
+  padding: clamp(18px, 2.6vw, 30px);
+}
+.comparison .comparison__def dd, .comparison .comparison__rank-gloss { color: #b9c6d2; }
+.comparison .comparison__rank-text { color: #fff; }
+.comparison .comparison__dagger, .comparison .split-star { color: #fff; }
+
+.comparison .comparison__scroll { background: #fffdf7; color: var(--ink); border-radius: 24px; padding: 8px; }
+.comparison .comparison__table { border-radius: 18px; overflow: hidden; }
+.comparison .comparison__table thead th { background: var(--navy-2); color: #fff; }
+.comparison .comparison__table .comparison__eg a, .comparison .comparison__table .comparison__eg { color: #b9c6d2; }
+.comparison .comparison__col-setup { color: #8da0b1; }
+.comparison .cell-btn { border-radius: 12px; border-width: 2px; box-shadow: none; }
+.comparison .cell-btn[class*='verdict--']:hover { box-shadow: none; transform: translateY(-1px); }
+.comparison .level-chip { border-radius: 8px; font-family: var(--font-body); font-weight: 700; }
+
+.comparison .comparison__footnotes { color: #8da0b1; }
+.comparison .comparison__footnotes strong { color: #d3dce4; }
+.comparison .comparison__drawer { color: var(--ink); background: var(--lav); border: 0; border-radius: 24px; box-shadow: none; }
+.comparison .drawer__split-slot, .comparison .drawer__copy, .comparison .drawer__close { border-radius: 12px; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover:not(:disabled), .pill:hover { transform: none; }
+}
+
+/* ── Overview panel on the dark skin ────────────────────────── */
+
+.overview {
+  background: var(--navy-2);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: none;
+  color: #fff;
+}
+.overview__toggle { color: #fff; }
+.overview__label { color: #8da0b1; }
+.overview__chevron { color: #8da0b1; }
+.overview__link { border-radius: 12px; }
+.overview__link:hover { border-color: transparent; background: rgba(255, 255, 255, 0.06); }
+.overview__num { background: var(--sky); color: #06121c; }
+.overview__takeaway { color: #b9c6d2; }
+.overview__intro--muted { color: #b9c6d2; }
+.overview__section-title { color: #fff; }
+.overview__scenarios { color: #dfe6ec; }
+
+.page__takeaway {
+  background: var(--navy-2);
+  color: #fff;
+}
+.page__takeaway-label { color: var(--sky); }
